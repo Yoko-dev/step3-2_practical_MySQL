@@ -24,11 +24,6 @@ current_dir = os.path.dirname(os.path.abspath(__file__))
 backend_dir = os.path.dirname(current_dir)  # db_controlの親ディレクトリ（backend）
 #cert_path = os.path.join(backend_dir, "DigiCertGlobalRootG2.crt.pem")
 
-## SSL証明書ファイルのパスを絶対パスに変換
-ssl={
-    "ca": "/home/site/wwwroot/certs/DigiCertGlobalRootCA.crt.pem"
-}
-
 
 # エンジンの作成
 engine = create_engine(
@@ -38,7 +33,9 @@ engine = create_engine(
     pool_recycle=3600,
     connect_args={
         "ssl": {
-            "ca": cert_path,
+            ## SSL証明書ファイルのパスを変更
+            #"ca": cert_path,
+            "ca": "/home/site/wwwroot/certs/DigiCertGlobalRootCA.crt.pem",
             "check_hostname": False
         }
     }
