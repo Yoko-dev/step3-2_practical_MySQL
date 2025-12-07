@@ -35,7 +35,7 @@ engine = create_engine(
         "ssl": {
             ## SSL証明書ファイルのパスを変更
             #"ca": cert_path,
-            "ca": "/home/site/wwwroot/certs/DigiCertGlobalRootCA.crt.pem",
+            "ca": "/home/site/wwwroot/certs/DigiCertGlobalRootG2.crt.pem",
             "check_hostname": False
         }
     }
