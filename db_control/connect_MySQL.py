@@ -22,7 +22,13 @@ DATABASE_URL = f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB
 ## connect_MySQL.pyの場所から見た相対パス
 current_dir = os.path.dirname(os.path.abspath(__file__))
 backend_dir = os.path.dirname(current_dir)  # db_controlの親ディレクトリ（backend）
-cert_path = os.path.join(backend_dir, "DigiCertGlobalRootG2.crt.pem")
+#cert_path = os.path.join(backend_dir, "DigiCertGlobalRootG2.crt.pem")
+
+## SSL証明書ファイルのパスを絶対パスに変換
+ssl={
+    "ca": "/home/site/wwwroot/certs/DigiCertGlobalRootCA.crt.pem"
+}
+
 
 # エンジンの作成
 engine = create_engine(
