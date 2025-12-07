@@ -23,7 +23,8 @@ DATABASE_URL = f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB
 current_dir = os.path.dirname(os.path.abspath(__file__))
 backend_dir = os.path.dirname(current_dir)  # db_controlの親ディレクトリ（backend）
 #cert_path = os.path.join(backend_dir, "DigiCertGlobalRootG2.crt.pem")
-
+BASE_DIR = os.getcwd()  # ← デプロイ後の実行ディレクトリ (/tmp/xxxxxx)
+CA_PATH = os.path.join(BASE_DIR, "DigiCertGlobalRootG2.crt.pem")
 
 # エンジンの作成
 engine = create_engine(
@@ -33,7 +34,8 @@ engine = create_engine(
     pool_recycle=3600,
     connect_args={
         "ssl": {
-            "ca": "/home/site/wwwroot/DigiCertGlobalRootG2.crt.pem"
+            "ca": CA_PATH
+            #"ca": "/home/site/wwwroot/DigiCertGlobalRootG2.crt.pem"
             #"check_hostname": False
         }
     }
