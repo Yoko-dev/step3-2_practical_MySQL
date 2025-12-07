@@ -3,4 +3,4 @@
 *.pyc
 __pycache__/
 *.db
-DigiCertGlobalRootG2.crt.pem
+# DigiCertGlobalRootG2.crt.pem これはPushして良さそう
