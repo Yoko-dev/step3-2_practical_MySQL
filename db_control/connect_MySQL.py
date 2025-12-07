@@ -33,10 +33,7 @@ engine = create_engine(
     pool_recycle=3600,
     connect_args={
         "ssl": {
-            ## SSL証明書ファイルのパスを変更
-            #"ca": cert_path,
-            #"ca": "/home/site/wwwroot/certs/DigiCertGlobalRootG2.crt.pem",
-            "ca": "/home/site/wwwroot/backend/DigiCertGlobalRootG2.crt.pem",
+            "ca": "/home/site/wwwroot/DigiCertGlobalRootG2.crt.pem",
             "check_hostname": False
         }
     }
