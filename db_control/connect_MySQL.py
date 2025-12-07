@@ -33,8 +33,8 @@ engine = create_engine(
     pool_recycle=3600,
     connect_args={
         "ssl": {
-            "ca": "/home/site/wwwroot/DigiCertGlobalRootG2.crt.pem",
-            "check_hostname": False
+            "ca": "/home/site/wwwroot/DigiCertGlobalRootG2.crt.pem"
+            #"check_hostname": False
         }
     }
 )
